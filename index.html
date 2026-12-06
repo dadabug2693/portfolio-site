@@ -331,10 +331,10 @@
 @media (max-width:420px){ .title-block div{grid-template-columns:1fr;gap:4px;} }
 
 /* ===== THROUGH LINE (from the "About Draft" mockup) ===== */
-.tl{--serif:'Source Serif 4',Georgia,serif;--teal:#155a4c;--teal-big:#1f7a6a;scroll-margin-top:90px;}
+.tl{--serif:'Source Serif 4',Georgia,serif;--teal:var(--green-deep);--teal-big:var(--green-deep);scroll-margin-top:90px;}
 .tl-head{background:#131416;border-bottom:1px solid var(--rule-dark);overflow:hidden;}
 .tl-head .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:560px;padding-top:70px;padding-bottom:70px;}
-.tl-head .section-kicker{color:#3fae96;}
+.tl-head .section-kicker{color:var(--green-primary);}
 .tl-title{
   font-family:var(--serif);font-weight:600;font-size:clamp(44px,5.8vw,92px);
   line-height:1.02;letter-spacing:-0.02em;margin:0;color:var(--cream);
@@ -363,8 +363,7 @@
   border:1px solid rgba(13,13,11,0.3);padding:28px 44px;
 }
 .tl-box img{width:110px;mix-blend-mode:darken;}
-.tl-box-kicker{font-weight:600;font-size:16px;letter-spacing:0.22em;text-transform:uppercase;color:var(--teal);margin:0 0 8px;}
-.tl-box-lines{font-size:17px;line-height:1.7;margin:0;}
+.tl-box-kicker{font-weight:600;font-size:16px;letter-spacing:0.22em;text-transform:uppercase;color:var(--teal);margin:0;}
 .tl-box-divider{align-self:stretch;background:rgba(13,13,11,0.3);}
 .tl-quote{font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,25px);line-height:1.45;margin:0;color:#141310;}
 
@@ -553,7 +552,7 @@
           <span class="line solved">SOLVED</span>
           <span class="line by-design">BY DESIGN</span>
         </h1>
-        <p class="hero-sub">I'm a UX/UI designer with thirty years of figuring out what people need, first in kitchens and stores, now in digital products. Below are the site maps, wireframes and flows behind the work.</p>
+        <p class="hero-sub">I'm a UX/UI designer with more than thirty years of figuring out what people need, first in kitchens and stores, now in digital products. Below are the site maps, wireframes and flows behind the work.</p>
         <div class="hero-cta">
           <a class="btn-primary btn-drafted" href="#work">View Selected Work <span class="arrow down" aria-hidden="true">↓</span></a>
           <a class="text-link" href="David_R_Bailey_Resume.pdf">Download Résumé <span class="arrow" aria-hidden="true">⟶</span></a>
@@ -925,7 +924,6 @@
         <img src="images/about-compass.jpg" alt="" width="355" height="385" loading="lazy"/>
         <div>
           <p class="tl-box-kicker">The Through Line</p>
-          <p class="tl-box-lines">Different industries. Same discipline.<br>Understand people. Remove friction.<br>Design better experiences.</p>
         </div>
         <div class="tl-box-divider" aria-hidden="true"></div>
         <p class="tl-quote">Every path I've taken has been about solving complex problems and creating meaningful experiences for real people.</p>
