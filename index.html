@@ -43,7 +43,8 @@
   width:clamp(44px,6.5vw,80px);height:auto;color:var(--cream);opacity:0.35;
 }
 
-.hero-center{max-width:1300px;margin:0 auto;position:relative;}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;}
+.hero-copy{position:relative;}
 /* drafted frame + grid behind the headline (replaces a raster texture) */
 .drafting-frame{
   position:absolute;top:-150px;left:-130px;width:min(820px,70%);height:540px;
@@ -59,8 +60,8 @@
 .hero-headline{
   position:relative;
   font-family:var(--font-display);font-weight:800;
-  font-size:clamp(38px,7.5vw,144px);line-height:0.94;letter-spacing:-0.03em;
-  margin:0 0 40px;
+  font-size:clamp(38px,4.6vw,88px);line-height:0.98;letter-spacing:-0.03em;
+  margin:0 0 32px;
   text-shadow:0 4px 60px rgba(0,0,0,0.35);
 }
 .hero-headline .line{display:block;}
@@ -70,18 +71,43 @@
 }
 .hero-headline .by-design{color:var(--green);}
 
-.hero-sub-row{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:24px;margin:0 0 44px;}
-.hero-sub{max-width:560px;margin:0;font-size:20px;line-height:1.6;letter-spacing:1px;font-weight:500;}
-.hero-cta{display:flex;align-items:center;gap:36px;flex-wrap:wrap;margin-top:30px;}
-.hero-byline .name{font-weight:600;font-size:22px;letter-spacing:1.76px;text-transform:uppercase;}
-.hero-byline .role{font-size:16px;letter-spacing:1.28px;color:var(--stone);margin-top:6px;}
+.hero-sub{position:relative;max-width:560px;margin:0;font-size:20px;line-height:1.6;letter-spacing:0.5px;font-weight:500;}
+.hero-cta{position:relative;display:flex;align-items:center;gap:36px;flex-wrap:wrap;margin-top:36px;}
 
+/* artifact collage: two drawing sheets and a phone wireframe */
+.hero-work{position:relative;display:block;height:clamp(420px,40vw,600px);}
+.hw-sheet{
+  position:absolute;margin:0;padding:10px;background:var(--cream);border-radius:10px;
+  box-shadow:0 30px 60px -10px rgba(0,0,0,0.6);transition:transform .4s ease;
+}
+.hw-sheet img{display:block;width:100%;object-fit:cover;object-position:top;border-radius:4px;}
+.hw-sheet figcaption{padding:9px 4px 1px;font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--stone-ink);}
+.hw-wire{left:0;top:0;width:78%;display:flex;flex-direction:column-reverse;}
+.hw-wire figcaption{padding:1px 4px 9px;} /* caption on top so the phone and site map never cover it */
+.hw-wire img{aspect-ratio:16/10;}
+.hw-map{right:0;bottom:0;width:62%;}
+.hw-map img{aspect-ratio:16/9;}
+.hw-phone{
+  position:absolute;left:3%;bottom:2%;margin:0;width:22%;max-width:140px;
+  border:6px solid #2a2824;border-radius:24px;overflow:hidden;background:var(--panel);
+  box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+.hw-phone img{display:block;width:100%;height:auto;}
+.hero-work:hover .hw-wire{transform:translateY(-4px);}
+.hero-work:hover .hw-map{transform:translateY(4px);}
+.hero-work:focus-visible{outline:2px solid var(--green);outline-offset:8px;border-radius:12px;}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:48px;}
+  .hero-work{height:clamp(360px,70vw,560px);}
+}
 @media (max-width:760px){
   .hero-top{min-height:auto;display:flex;flex-direction:column;}
   .reg-marks{position:static;}
   .reg-icon,.drafting-frame{display:none;}
-  .hero-sub-row{flex-direction:column;gap:20px;}
-  .hero-cta{margin-top:0;}
+  .hero-cta{gap:20px 32px;}
+  .hw-sheet figcaption{font-size:10px;letter-spacing:1px;}
+  .hw-phone{border-width:4px;border-radius:16px;}
 }
 @media (max-width:480px){
   .hero{padding:44px 0 60px;}
@@ -150,11 +176,64 @@
 .project-image.art{background:var(--cream);}
 .project-image.art img{object-fit:contain;padding:5% 9%;}
 
-#creative-rotator{transition:opacity 1.2s ease, transform .5s ease;}
+/* section intro beside the heading */
+.work-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 48px;margin-bottom:60px;}
+.work-head .section-heading{margin-bottom:0;}
+.work-intro{margin:0;max-width:440px;font-size:18px;line-height:1.6;color:var(--stone-ink);}
 
+/* design artifacts (wireframes, site maps, diagrams) shown as sheets on a light table */
+.project-image.artifact{background:#ebe1d0;padding:22px;box-sizing:border-box;}
+.project-image.artifact img{
+  object-position:top left;border-radius:6px;background:#fff;
+  border:1px solid rgba(13,13,11,0.12);
+}
+.project-image.artifact.pair{display:flex;gap:16px;}
+.project-image.artifact.pair img{min-width:0;flex:1.6 1 0;}
+.project-image.artifact.pair img + img{flex:1 1 0;}
+
+/* featured case study: artifact left, text right */
+.project.feature{
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;
+  margin-bottom:48px;border-radius:12px;overflow:hidden;
+  box-shadow:0 30px 60px -20px rgba(13,13,11,0.35);
+}
+.project.feature .project-image{aspect-ratio:auto;min-height:420px;border-radius:0;box-shadow:none;}
+.project.feature .project-text{border-radius:0;}
+
+/* next case study, still in research */
+.in-progress{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;
+  margin-top:48px;padding:36px 40px;border-radius:12px;background:var(--ink);color:var(--cream);
+}
+.in-progress > div{flex:1 1 420px;min-width:0;}
+.in-progress h3{font-family:var(--font-display);font-weight:700;font-size:clamp(24px,2.2vw,32px);margin:10px 0 10px;line-height:1.2;}
+.in-progress p:not(.rb-status){margin:0;font-size:17px;line-height:1.6;color:var(--cream-70);max-width:640px;}
+.in-progress .rb-status{margin:0;}
+
+/* everything else, kept but quieter */
+.more-work-label{margin:64px 0 16px;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--stone-ink);}
+.more-work{
+  list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;
+  background:rgba(13,13,11,0.18);border:1px solid rgba(13,13,11,0.18);border-radius:12px;overflow:hidden;
+}
+.more-work li{background:var(--cream);}
+.more-work a{display:flex;flex-direction:column;gap:6px;height:100%;padding:24px 26px;box-sizing:border-box;transition:background .2s;}
+.more-work a:hover,.more-work a:focus-visible{background:#fbf6ee;}
+.mw-title{font-weight:700;font-size:18px;line-height:1.3;color:var(--ink);}
+.more-work a:hover .mw-title{color:var(--green);}
+.mw-meta{font-size:15px;line-height:1.5;color:var(--stone-ink);}
+
+@media (max-width:1100px){ .more-work{grid-template-columns:repeat(2,minmax(0,1fr));} }
 @media (max-width:900px){
   .case-grid{grid-template-columns:minmax(0,1fr);gap:44px;}
-  .case-grid > .project:last-child:nth-child(odd){width:auto;justify-self:stretch;}
+  .project.feature{grid-template-columns:minmax(0,1fr);}
+  .project.feature .project-image{min-height:0;aspect-ratio:16/10;}
+}
+@media (max-width:600px){
+  .more-work{grid-template-columns:minmax(0,1fr);}
+  .project-image.artifact{padding:14px;}
+  .project-image.artifact.pair img + img{display:none;}
+  .in-progress{padding:30px 24px;}
 }
 @media (max-width:480px){
   .project-text{padding:30px 24px 34px;}
@@ -416,11 +495,11 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="#top" aria-label="The Drafting Table, back to top">
+    <a class="brand" href="#top" aria-label="David R. Bailey, back to top">
       <div class="brand-mark" aria-hidden="true">DB</div>
       <div class="brand-text">
-        <p class="title">The Drafting Table</p>
-        <p class="subtitle">Designing Digital Experiences</p>
+        <p class="title">David R. Bailey</p>
+        <p class="subtitle">UX/UI Designer</p>
       </div>
     </a>
 
@@ -428,8 +507,6 @@
       <a href="#work">WORK</a>
       <a href="/research/">RESEARCH</a>
       <a href="#about">ABOUT</a>
-      <a href="#writing">WRITING</a>
-      <a href="#skills">SKILLS</a>
       <a href="#resume">RESUME</a>
       <a href="#contact">CONTACT</a>
     </nav>
@@ -445,8 +522,6 @@
     <a href="#work">Work</a>
     <a href="/research/">Research</a>
     <a href="#about">About</a>
-    <a href="#writing">Writing</a>
-    <a href="#skills">Skills</a>
     <a href="#resume">Resume</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -470,27 +545,35 @@
       </svg>
     </div>
 
-    <div class="hero-center">
-      <div class="drafting-frame" aria-hidden="true"></div>
-      <h1 class="hero-headline">
-        <span class="line">COMPLEX</span>
-        <span class="line">PROBLEMS</span>
-        <span class="line solved">SOLVED</span>
-        <span class="line by-design">BY DESIGN</span>
-      </h1>
-
-      <div class="hero-sub-row">
-        <p class="hero-sub">Thirty years of understanding what people actually need, creating solutions, and delivering something that worked. The case studies below are just the ones with wireframes.</p>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="drafting-frame" aria-hidden="true"></div>
+        <h1 class="hero-headline">
+          <span class="line">COMPLEX PROBLEMS</span>
+          <span class="line solved">SOLVED</span>
+          <span class="line by-design">BY DESIGN</span>
+        </h1>
+        <p class="hero-sub">I'm a UX/UI designer with thirty years of figuring out what people need, first in kitchens and stores, now in digital products. Below are the site maps, wireframes and flows behind the work.</p>
         <div class="hero-cta">
           <a class="btn-primary btn-drafted" href="#work">View Selected Work <span class="arrow down" aria-hidden="true">↓</span></a>
-          <a class="text-link" href="#contact">Get in Touch <span class="arrow" aria-hidden="true">⟶</span></a>
+          <a class="text-link" href="David_R_Bailey_Resume.pdf">Download Résumé <span class="arrow" aria-hidden="true">⟶</span></a>
         </div>
       </div>
 
-      <div class="hero-byline">
-        <div class="name">David R. Bailey</div>
-        <div class="role">UX/UI Designer • Technologist • Systems Thinker</div>
-      </div>
+      <!-- real artifacts from the Springfield case study, pinned like drawings on the table -->
+      <a class="hero-work" href="/springfield-cofc/" aria-label="Springfield Church of Christ case study: wireframes and site map">
+        <figure class="hw-sheet hw-wire">
+          <img src="images/work-scc-wireframe.jpg" alt="" width="1200" height="833">
+          <figcaption>Fig. 01 · Springfield CofC · Wireframe B</figcaption>
+        </figure>
+        <figure class="hw-sheet hw-map">
+          <img src="images/work-scc-sitemap.jpg" alt="" width="1200" height="822">
+          <figcaption>Fig. 02 · Site map, after: 12 nav items → 6</figcaption>
+        </figure>
+        <figure class="hw-phone">
+          <img src="images/mobile-m2-home.png" alt="" width="390" height="900">
+        </figure>
+      </a>
     </div>
   </div>
 </section>
@@ -524,122 +607,76 @@
 <!-- WORK -->
 <section class="section paper case-studies" id="work" aria-labelledby="work-heading">
   <div class="wrap">
-    <p class="section-kicker">A0.01–A0.07 / Selected Work</p>
-    <h2 class="section-heading" id="work-heading">Case <span class="accent">Studies</span></h2>
+    <p class="section-kicker">A0.01–A0.03 / Selected Work</p>
+    <div class="work-head">
+      <h2 class="section-heading" id="work-heading">Case <span class="accent">Studies</span></h2>
+      <p class="work-intro">Three projects, each told the same way: starting point, research, exploring solutions, final design.</p>
+    </div>
 
-    <!-- Each card carries data-category (one primary discipline) and data-tags (space-separated),
-         ready for a future filter. Categories in use:
-           ux-product        UX / Product Design
-           web-design        Web Design
-           graphic-visual    Graphic / Visual Design
-           research-process  Research &amp; Process
-           craft             Craft &amp; Fine Art -->
-    <div class="case-grid">
-    <article class="project reveal" id="case-springfield" data-category="web-design" data-tags="ux-ui-design digital-strategy">
-      <a class="project-image" href="/springfield-cofc/" tabindex="-1" aria-hidden="true">
+    <article class="project feature reveal" id="case-springfield" data-category="web-design" data-tags="ux-ui-design digital-strategy">
+      <a class="project-image artifact pair" href="/springfield-cofc/" tabindex="-1" aria-hidden="true">
         <span class="sheet-label">UX/UI · Digital Strategy</span>
-        <img src="images/church-building.jpg" alt="" loading="lazy"/>
+        <img src="images/work-scc-sitemap.jpg" alt="" loading="lazy" width="1200" height="822"/>
+        <img src="images/work-scc-wireframe.jpg" alt="" loading="lazy" width="1200" height="833"/>
       </a>
       <div class="project-text">
         <p class="proj-number">01</p>
-        <p class="proj-kicker">Website Redesign</p>
+        <p class="proj-kicker">Website Redesign · Live client since 2010</p>
         <h3 class="proj-title">Springfield Church of Christ</h3>
-        <p class="proj-tags">UX/UI Design <span class="dot">•</span> Digital Strategy <span class="dot">•</span> 16-Year Partnership</p>
-        <p class="proj-desc">Designing for a community where the stakes aren't conversion rates. They're people finding connection and faith they would have missed otherwise.</p>
+        <p class="proj-tags">Stakeholder interviews <span class="dot">•</span> Card sort <span class="dot">•</span> Site map <span class="dot">•</span> Wireframes</p>
+        <p class="proj-desc">Cut the main navigation from 12 items to 6 and put every key page within two clicks, for a congregation that skews older.</p>
         <a class="proj-link" href="/springfield-cofc/">View Case Study <span class="arrow" aria-hidden="true">⟶</span></a>
       </div>
     </article>
 
+    <div class="case-grid">
     <article class="project reveal" id="case-navease" data-category="ux-product" data-tags="adaptive-ux responsible-ai mobile-navigation">
-      <a class="project-image" href="/navease/" tabindex="-1" aria-hidden="true">
+      <a class="project-image artifact" href="/navease/" tabindex="-1" aria-hidden="true">
         <span class="sheet-label">Product Design · AI · Mobile UX</span>
-        <img src="images/ne-phone.jpg" alt="" loading="lazy"/>
+        <img src="images/work-navease-logic.jpg" alt="" loading="lazy" width="1200" height="862"/>
       </a>
       <div class="project-text">
         <p class="proj-number">02</p>
-        <p class="proj-kicker">Concept Exploration</p>
+        <p class="proj-kicker">Concept · Not shipped</p>
         <h3 class="proj-title">NavEase: Adaptive UX Exploration</h3>
-        <p class="proj-tags">Adaptive UX <span class="dot">•</span> Responsible AI <span class="dot">•</span> Mobile Navigation</p>
-        <p class="proj-desc">A self-directed exploration into whether an interface could identify friction, learn from it, and gradually reshape itself around the people using it.</p>
+        <p class="proj-tags">Heuristic analysis <span class="dot">•</span> Logic model <span class="dot">•</span> User flows</p>
+        <p class="proj-desc">Could an app notice where people get stuck and reorder its navigation for them, without breaking their trust?</p>
         <a class="proj-link" href="/navease/">View Case Study <span class="arrow" aria-hidden="true">⟶</span></a>
       </div>
     </article>
 
     <article class="project reveal" id="case-ai-workflows" data-category="research-process" data-tags="research methodology ai-tools">
-      <a class="project-image" href="/ai-workflows/" tabindex="-1" aria-hidden="true">
+      <a class="project-image artifact" href="/ai-workflows/" tabindex="-1" aria-hidden="true">
         <span class="sheet-label">Independent Research · AI Tools</span>
-        <img src="images/ai-card.jpg" alt="" loading="lazy"/>
+        <img src="images/work-ai-workflow.jpg" alt="" loading="lazy" width="1120" height="760"/>
       </a>
       <div class="project-text">
         <p class="proj-number">03</p>
-        <p class="proj-kicker">Design Process Innovation</p>
+        <p class="proj-kicker">Independent Research</p>
         <h3 class="proj-title">AI-Assisted UX Workflows</h3>
-        <p class="proj-tags">Research <span class="dot">•</span> Methodology <span class="dot">•</span> AI Tools</p>
-        <p class="proj-desc">Design thinks better out loud. How AI tools augment the solo design process, from research synthesis to sharper deliverables, without replacing human judgment.</p>
+        <p class="proj-tags">Methodology <span class="dot">•</span> Process Design <span class="dot">•</span> AI Tools</p>
+        <p class="proj-desc">How a solo designer can use AI for research synthesis and documentation while keeping the design calls human.</p>
         <a class="proj-link" href="/ai-workflows/">View Case Study <span class="arrow" aria-hidden="true">⟶</span></a>
       </div>
     </article>
-
-    <article class="project reveal" id="case-pastry-kitchen" data-category="craft" data-tags="craftsmanship process-design retrospective">
-      <a class="project-image" href="/pastry-kitchen/" tabindex="-1" aria-hidden="true">
-        <span class="sheet-label">Craftsmanship · Process · Retrospective</span>
-        <img src="images/competition-1992.jpg" alt="" loading="lazy" style="object-position:center 40%;"/>
-      </a>
-      <div class="project-text">
-        <p class="proj-number">04</p>
-        <p class="proj-kicker">Retrospective</p>
-        <h3 class="proj-title">The Pastry Kitchen</h3>
-        <p class="proj-tags">Craftsmanship <span class="dot">•</span> Process Design <span class="dot">•</span> Retrospective</p>
-        <p class="proj-desc">Before UX had a name, the same principles applied: understand the client, work within constraints, execute with precision, and know that one structural failure undoes everything.</p>
-        <a class="proj-link" href="/pastry-kitchen/">View Case Study <span class="arrow" aria-hidden="true">⟶</span></a>
-      </div>
-    </article>
-
-    <article class="project reveal" id="case-keepers-kingdom" data-category="graphic-visual" data-tags="graphic-design apparel-design visual-identity production">
-      <!-- swap for a modeled volunteer photo once the 2026 photography arrives (and drop the art class) -->
-      <a class="project-image art" href="/keepers-of-the-kingdom/" tabindex="-1" aria-hidden="true">
-        <span class="sheet-label">Graphic / Visual Design</span>
-        <img src="images/kok-front.png" alt="" loading="lazy"/>
-      </a>
-      <div class="project-text">
-        <p class="proj-number">05</p>
-        <p class="proj-kicker">Graphic / Visual Design</p>
-        <h3 class="proj-title">Keepers of the Kingdom</h3>
-        <p class="proj-tags">Graphic Design <span class="dot">•</span> Apparel Design <span class="dot">•</span> Visual Identity <span class="dot">•</span> Production</p>
-        <p class="proj-desc">Designing a visual identity and custom apparel system that made a 28-person VBS volunteer team immediately recognizable.</p>
-        <a class="proj-link" href="/keepers-of-the-kingdom/">View Case Study <span class="arrow" aria-hidden="true">⟶</span></a>
-      </div>
-    </article>
-
-    <article class="project reveal" id="case-design-system" data-category="ux-product" data-tags="design-systems accessibility typography">
-      <a class="project-image" href="/design-system/" tabindex="-1" aria-hidden="true">
-        <span class="sheet-label">Design Systems · Accessibility</span>
-        <img src="images/dd004-card.jpg" alt="" loading="lazy"/>
-      </a>
-      <div class="project-text">
-        <p class="proj-number">06</p>
-        <p class="proj-kicker">Design System Audit</p>
-        <h3 class="proj-title">The Drafting Table Design System</h3>
-        <p class="proj-tags">Design Systems <span class="dot">•</span> Typography <span class="dot">•</span> Accessibility</p>
-        <p class="proj-desc">Auditing my own design system against the live site, and fixing a contrast failure in my signature green across 11 pages.</p>
-        <a class="proj-link" href="/design-system/">View Case Study <span class="arrow" aria-hidden="true">⟶</span></a>
-      </div>
-    </article>
-    <article class="project reveal" id="case-creative-work" data-category="craft" data-tags="illustration watercolor cake-design">
-      <a class="project-image" href="creative-work.html" tabindex="-1" aria-hidden="true">
-        <span class="sheet-label">Watercolors · Cake Design</span>
-        <img id="creative-rotator" src="images/Watercolor-1.jpg" alt="" loading="lazy"/>
-      </a>
-      <div class="project-text">
-        <p class="proj-number">07</p>
-        <p class="proj-kicker">Illustration &amp; Visual Design</p>
-        <h3 class="proj-title">Creative Work</h3>
-        <p class="proj-tags">Watercolors <span class="dot">•</span> Wedding Cake Design <span class="dot">•</span> Pastry Arts</p>
-        <p class="proj-desc">The same eye for composition, proportion, and detail that drives the UX work, expressed in watercolor and sugar.</p>
-        <a class="proj-link" href="creative-work.html">View the Gallery <span class="arrow" aria-hidden="true">⟶</span></a>
-      </div>
-    </article>
     </div>
+
+    <aside class="in-progress reveal" aria-labelledby="concura-heading">
+      <div>
+        <p class="rb-status"><i aria-hidden="true"></i>In progress · Research open now</p>
+        <h3 id="concura-heading">Con Cura: a care companion app</h3>
+        <p>Interviews and app tests with orchid growers and pet owners are running now. Findings become case study 04.</p>
+      </div>
+      <a class="btn-primary" href="/research/">Take Part in a Study <span class="arrow" aria-hidden="true">⟶</span></a>
+    </aside>
+
+    <h3 class="more-work-label">More Work</h3>
+    <ul class="more-work">
+      <li><a href="/design-system/" id="case-design-system"><span class="mw-title">The Drafting Table Design System</span><span class="mw-meta">Design system audit · contrast fix across 11 pages</span></a></li>
+      <li><a href="/pastry-kitchen/" id="case-pastry-kitchen"><span class="mw-title">The Pastry Kitchen</span><span class="mw-meta">Retrospective · process before UX had a name</span></a></li>
+      <li><a href="/keepers-of-the-kingdom/" id="case-keepers-kingdom"><span class="mw-title">Keepers of the Kingdom</span><span class="mw-meta">Visual identity · apparel for a 28-person team</span></a></li>
+      <li><a href="creative-work.html" id="case-creative-work"><span class="mw-title">Creative Work</span><span class="mw-meta">Watercolor · wedding cake design gallery</span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -1045,29 +1082,11 @@
       <p>© 2026 David R. Bailey</p>
       <p>Springfield, OH</p>
       <p>Document Revision 2.0</p>
-      <p><a class="footer-reg" href="https://claude.ai/artifact/GDuZA2NWsDWtiHGnqAM5NN" target="_blank" rel="noopener noreferrer nofollow" tabindex="-1" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1"><circle cx="7" cy="7" r="4"/><path d="M7 0v14M0 7h14"/></svg></a></p>
+      <p><span class="footer-reg" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1"><circle cx="7" cy="7" r="4"/><path d="M7 0v14M0 7h14"/></svg></span></p>
     </div>
   </div>
 </footer>
 
 <script src="js/site.js" defer></script>
-<script>
-(function(){
-  var el = document.getElementById('creative-rotator');
-  if(!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var imgs = [
-    'images/Watercolor-1.jpg','images/Watercolor-2.jpg','images/Watercolor-3.jpg',
-    'images/Watercolor-4.jpg','images/Watercolor-5.jpg','images/Watercolor-6.jpg',
-    'images/Watercolor-7.jpg','images/Wedding-1.jpg','images/Wedding-2.jpg',
-    'images/Wedding-3.jpg','images/Baby-1.jpg','images/Birthday-1.jpg',
-    'images/Birthday-2.jpg'
-  ];
-  var i = 0;
-  setInterval(function(){
-    el.style.opacity = '0';
-    setTimeout(function(){ i = (i + 1) % imgs.length; el.src = imgs[i]; el.style.opacity = '1'; }, 1200);
-  }, 5000);
-})();
-</script>
 </body>
 </html>
