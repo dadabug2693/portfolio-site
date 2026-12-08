@@ -315,7 +315,11 @@ footer.site-footer{
 .cs-title{
   font-family:var(--font-display);font-weight:800;
   font-size:clamp(32px,5.6vw,88px);line-height:0.98;letter-spacing:-0.03em;margin:0 0 26px;
+  /* also fit the title's column: --fit is the longest word's width in ems (set per page), plus a margin.
+     Keeps the title clear of the hero image at every screen size. */
+  font-size:clamp(32px,min(5.6vw,calc(100cqi / var(--fit,8.8))),88px);
 }
+.cs-hero-top > :first-child{container-type:inline-size;}
 .cs-title .accent{color:var(--green);}
 .cs-position{font-weight:300;font-size:clamp(18px,1.9vw,24px);line-height:1.55;max-width:620px;margin:0;}
 .cs-hero-media{border-radius:12px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,0.7);}
