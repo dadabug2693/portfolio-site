@@ -278,8 +278,11 @@
 /* group labels when the section holds more than one kind of work (Websites, YouTube Channels) */
 .sites-group{margin:0 0 28px;padding-bottom:14px;border-bottom:1px solid var(--rule-dark);font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--green);}
 .sites-grid + .sites-group{margin-top:90px;}
+/* four websites: one row on wide screens, then two by two */
+.sites-grid.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;}
+@media (max-width:1280px){ .sites-grid.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;} }
 @media (max-width:1100px){ .sites-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
-@media (max-width:700px){ .sites-grid{grid-template-columns:minmax(0,1fr);gap:56px;} }
+@media (max-width:700px){ .sites-grid,.sites-grid.four{grid-template-columns:minmax(0,1fr);gap:56px;} }
 
 /* ===== FIELD RESULTS ===== */
 .results-grid{
@@ -687,7 +690,7 @@
     <p class="sites-intro">Websites and YouTube channels I designed, built, and still run.</p>
 
     <h3 class="sites-group" id="sites-web">Websites</h3>
-    <ul class="sites-grid reveal" aria-labelledby="sites-web">
+    <ul class="sites-grid four reveal" aria-labelledby="sites-web">
       <li class="site-card">
         <div class="site-frame" aria-hidden="true">
           <div class="site-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">springfieldcofc.com</span></div>
@@ -722,6 +725,18 @@
         <p class="site-meta"><span class="no">03</span> · Tech Education</p>
         <h3 class="site-title"><a class="site-link" href="https://boomertechhelps.com" target="_blank" rel="noopener">Boomer Tech Help<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
         <p class="site-desc">Simple, patient technology guidance for older adults and anyone who feels left behind by today's devices, apps, and online services. Companion site to the YouTube channel.</p>
+        <div class="site-actions">
+          <span class="site-cta" aria-hidden="true">Visit Site <span class="arrow">⟶</span></span>
+        </div>
+      </li>
+      <li class="site-card">
+        <div class="site-frame" aria-hidden="true">
+          <div class="site-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">davidrbaileydesigns.com</span></div>
+          <div class="site-shot"><img src="images/site-drbailey-designs.jpg" alt="" width="1440" height="900" loading="lazy"/></div>
+        </div>
+        <p class="site-meta"><span class="no">04</span> · Online Shop</p>
+        <h3 class="site-title"><a class="site-link" href="https://www.davidrbaileydesigns.com" target="_blank" rel="noopener">DRBailey Designs<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+        <p class="site-desc">My watercolor art shop: original Christmas greeting cards, sold singly or in mix-and-match packs, with giclée prints coming soon. Custom-built, with its own cart and Stripe checkout.</p>
         <div class="site-actions">
           <span class="site-cta" aria-hidden="true">Visit Site <span class="arrow">⟶</span></span>
         </div>
