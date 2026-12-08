@@ -516,6 +516,7 @@ footer.site-footer{
 .cs-pair figure{margin:0;}
 .cs-pair .zoom img{width:100%;border-radius:6px;box-shadow:0 24px 50px -24px rgba(13,13,11,0.45);background:#fff;}
 .cs-pair-arrow{font-family:var(--font-display);font-weight:800;font-size:36px;color:var(--green);}
+.cs-pair.fit-copy{max-width:880px;} /* match the .cs-copy text column so both edges line up */
 @media (max-width:640px){ .cs-pair{grid-template-columns:1fr;} .cs-pair-arrow{justify-self:center;transform:rotate(90deg);} }
 
 /* equal-frame row of three (crops to a shared shape; zoom shows the full image) */
