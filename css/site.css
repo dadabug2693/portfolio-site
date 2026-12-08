@@ -5,6 +5,7 @@
  * in that page's own <style> block.
  */
 :root{
+  color-scheme:only light; /* light-only design: ask browsers and dark-mode tools not to recolor it */
   --cream:#f4ecdf;
   --cream-70:rgba(245,239,227,0.7);
   --stone:#8b8478;          /* muted text on dark */
