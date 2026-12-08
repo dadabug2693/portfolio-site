@@ -12,6 +12,7 @@
 </script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="color-scheme" content="only light">
 <title>The Drafting Table | David R. Bailey, UX/UI Designer</title>
 <meta name="description" content="Portfolio of David R. Bailey, UX/UI designer and technologist. Case studies in UX strategy, digital systems design, and thoughtful, AI-assisted design practice."/>
 <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
@@ -182,7 +183,7 @@
 .work-intro{margin:0;max-width:440px;font-size:18px;line-height:1.6;color:var(--stone-ink);}
 
 /* design artifacts (wireframes, site maps, diagrams) shown as sheets on a light table */
-.project-image.artifact{background:#ebe1d0;padding:22px;box-sizing:border-box;}
+.project-image.artifact{background:var(--cream);padding:22px;box-sizing:border-box;} /* same cream as .project-text so each card reads as one sheet */
 .project-image.artifact img{
   object-position:top left;border-radius:6px;background:#fff;
   border:1px solid rgba(13,13,11,0.12);
@@ -199,6 +200,14 @@
 }
 .project.feature .project-image{aspect-ratio:auto;min-height:420px;border-radius:0;box-shadow:none;}
 .project.feature .project-text{border-radius:0;}
+
+/* grid case studies: one joined card like the feature (image on top, text below, no gap) */
+.case-grid .project{
+  gap:0;border-radius:12px;overflow:hidden;
+  box-shadow:0 30px 60px -20px rgba(13,13,11,0.35);
+}
+.case-grid .project .project-image{border-radius:0;box-shadow:none;}
+.case-grid .project .project-text{border-radius:0;}
 
 /* next case study, still in research */
 .in-progress{
